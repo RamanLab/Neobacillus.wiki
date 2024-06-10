@@ -3,7 +3,7 @@ Welcome to the Neobacillus wiki!
 ## Genome assembly
 
 
-## Overall Genome Relatedness Indices (OGRI) calculation
+## 1. Overall Genome Relatedness Indices (OGRI) calculation
 
 > We collected all validly published representative genomes of the identified genera from NCBI using the command line tool bit (https://github.com/AstrobioMike/bit) and NCBI Entrez-direct
 
@@ -117,7 +117,7 @@ blastn -db 16S_ribosomal_RNA -query $i -task blastn -dust no -max_target_seqs 1 
 ```
 
 
-## 3. WGS-based phylogeny
+## 2. WGS-based phylogeny
 
 > We utilised GToTree v.1.8.2 (https://github.com/AstrobioMike/GToTree) for preparing the phylogenetic trees using single-copy core genes, followed by IQTREE-2 v.2.2.0.3 (https://github.com/iqtree/iqtree2) to perform 1000 ultrafast bootstrap replicates
 
@@ -130,7 +130,7 @@ iqtree2 -s $(genus}/Aligned_SCGs_mod_names.faa -spp ${genus}/run_files/Partition
 
 ```
 
-## 4. Genome characterisation
+## 3. Genome characterisation
 
 > We identified the Cluster of Orthologous Genes (COGs) using the Prokka annotated genomes. We used python-package cogclassifier https://pypi.org/project/cogclassifier/)
 ```bash
@@ -162,7 +162,7 @@ for file in *.fasta; do rgi main -i "$file" -o ./RGI_CARD/"$file" -t contig -a B
 
 ```
 
-## 5. Mapping metagenomics samples to novel isolates
+## 4. Mapping metagenomics samples to novel isolates
 
 > We used fastp v.0.22.0 (https://github.com/OpenGene/fastp) to filter the raw shotgun sequences obtained from NASA cleanrooms
 
