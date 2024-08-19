@@ -5,7 +5,7 @@ Welcome to the Neobacillus wiki!
 
 ## 1. Overall Genome Relatedness Indices (OGRI) calculation
 
-> We collected all validly published representative genomes of the identified genera from NCBI using the command line tool bit (https://github.com/AstrobioMike/bit) and NCBI Entrez-direct
+> We collected all validly published representative genomes of _Neobacillus_ from NCBI using the command line tool bit (https://github.com/AstrobioMike/bit) and NCBI Entrez-direct
 
 ```bash
 # installation
@@ -13,10 +13,10 @@ conda install -c bioconda entrez-direct
 conda install -c conda-forge -c bioconda -c defaults -c astrobiomike bit 
 
 # esearch to get the list of representative species accession IDs
-esearch -query '<Agrococcus>[ORGN] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > <Agrococcus>_repr.txt
+esearch -query 'Neobacillus[ORGN] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > Neobacillus_repr.txt
 
 # bit to fetch the genomes
-bit-dl-ncbi-assemblies -w <Agrococcus>_repr.txt -f fasta -j 100
+bit-dl-ncbi-assemblies -w Neobacillus_repr.txt -f fasta -j 100
 
 # unzipping
 gunzip *.gz
