@@ -1,7 +1,4 @@
-Welcome to the Neobacillus wiki!
-
-## Genome assembly
-
+Welcome to the _Neobacillus_ wiki!
 
 ## 1. Overall Genome Relatedness Indices (OGRI) calculation
 
@@ -28,10 +25,10 @@ gunzip *.gz
 ```bash
 
 # get all the paths of the genomes
-find ${genome_dir} -iname *.fasta > Novel_Genomes_Paths.txt
+find ${genome_dir} -iname *.fasta > Neobacillus_Genomes_Paths.txt
 
 # perform all vs all ANI with the genomes
-fastANI --rl Novel_Genomes_Paths.txt --ql Novel_Genomes_Paths.txt --threads 50 --matrix -o Novel_Genomes_ANI.tsv
+fastANI --rl Neobacillus_Genomes_Paths.txt --ql Neobacillus_Genomes_Paths.txt --threads 50 --matrix -o Neobacillus_Genomes_ANI.tsv
 
 ```
 <br>
@@ -123,10 +120,10 @@ blastn -db 16S_ribosomal_RNA -query $i -task blastn -dust no -max_target_seqs 1 
 
 ```bash
 # GToTree
-GToTree -a ${genus}_non_novel_accession.txt -f ${genus}_paths.txt -H $scg_set -t -L Species,Strain -T IQ-TREE -j 50 -m GToTree_Mapping_Files/${genus}_GToTree_Mapping.tsv -o $genus
+GToTree -a Neobacillus_non_novel_accession.txt -f Neobacillus_paths.txt -H Firmicutes -t -L Species,Strain -T IQ-TREE -j 50 -m GToTree_Mapping_Files/Neobacillus_GToTree_Mapping.tsv -o Neobacillus
 
 # IQTREE-2
-iqtree2 -s $(genus}/Aligned_SCGs_mod_names.faa -spp ${genus}/run_files/Partitions.txt -m txt -m MFP -bb 1000 -nt 40 -pre ${genus}_IQ_Tree
+iqtree2 -s Neobacillus/Aligned_SCGs_mod_names.faa -spp Neobacillus/run_files/Partitions.txt -m txt -m MFP -bb 1000 -nt 40 -pre Neobacillus_IQ_Tree
 
 ```
 
