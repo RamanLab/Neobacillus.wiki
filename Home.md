@@ -1,6 +1,47 @@
 Welcome to the _Neobacillus_ wiki!
 
-## 1. Overall Genome Relatedness Indices (OGRI) calculation
+## 1. Genome assembly
+> We checked the quality of the reads using FastQC v.0.11.7 (https://github.com/s-andrews/FastQC) and pre-process using fastp v.0.20.0 (https://github.com/OpenGene/fastp)
+
+```bash
+# FastQC for quality check
+fastqc JC-1475_S192_L003_R1_001.fastq.gz JC-1475_S192_L003_R2_001.fastq.gz -o Nd_fastqc_output_path/
+
+# fastp for filtering out low-quality sequences and adapter contamination
+fastp -i JC-1475_S192_L003_R1_001.fastq.gz -I JC-1475_S192_L003_R1_001.fastq.gz -o filtered_JC-1475_S192_L003_R1_001.fastq.gz -O filtered_JC-1475_S192_L003_R1_001.fastq.gz --detect_adapter_for_pe
+```
+
+> We constructed initial Illumina assembly with SPAdes v.3.11.1 (https://github.com/ablab/spades)
+```bash
+spades.py -1 filtered_JC-1475_S192_L003_R1_001.fastq.gz -2 filtered_JC-1475_S192_L003_R1_001.fastq.gz -o Nd_spades_output_path
+```
+
+> ONT sequence quality control using Porechop v.0.2.4 (https://github.com/rrwick/Porechop) and Nanofilt v.2.3.0 (https://github.com/wdecoster/nanofilt)
+```bash
+# Porechop
+porechop -i 179-J_C42_HS_ONT.fastq -o trimmed_179-J_C42_HS_ONT.fastq
+
+# Nanofilt
+nanofilt -q 10 -l 200 < trimmed_179-J_C42_HS_ONT.fastq > filtered_179-J_C42_HS_ONT.fastq
+```
+
+> We performed Hybrid assembly using Unicycler v.0.5.0 (https://github.com/rrwick/Unicycler) combining Illumina and ONT reads
+```bash
+# Hybrid assembly using Unicycler
+unicycler -1 filtered_JC-1475_S192_L003_R1_001.fastq.gz -2 filtered_JC-1475_S192_L003_R1_001.fastq.gz -l filtered_179-J_C42_HS_ONT.fastq -o Nd_unicycler_output_path
+```
+
+> We check the quality of the assembly using QUAST v.5.0.2 (https://github.com/ablab/quast) and CheckM v.1.2.2 (https://github.com/Ecogenomics/CheckM)
+
+```bash
+# Genome assembly quality check with QUAST
+quast.py Nd_unicycler_output_path/Neobacillus_genome_hy.fasta -o quast_output
+
+# Genome completeness and contamination check with CheckM
+checkm lineage_wf d_unicycler_output_path/Neobacillus_genome_hy.fasta checkm_output
+```
+
+## 2. Overall Genome Relatedness Indices (OGRI) calculation
 
 > We collected all validly published representative genomes of _Neobacillus_ from NCBI using the command line tool bit (https://github.com/AstrobioMike/bit) and NCBI Entrez-direct
 
@@ -114,7 +155,7 @@ blastn -db 16S_ribosomal_RNA -query $i -task blastn -dust no -max_target_seqs 1 
 ```
 
 
-## 2. WGS-based phylogeny
+## 3. WGS-based phylogeny
 
 > We utilised GToTree v.1.8.2 (https://github.com/AstrobioMike/GToTree) for preparing the phylogenetic trees using single-copy core genes, followed by IQTREE-2 v.2.2.0.3 (https://github.com/iqtree/iqtree2) to perform 1000 ultrafast bootstrap replicates
 
@@ -127,7 +168,7 @@ iqtree2 -s Neobacillus/Aligned_SCGs_mod_names.faa -spp Neobacillus/run_files/Par
 
 ```
 
-## 3. Genome characterisation
+## 4. Genome characterisation
 
 > We identified the Cluster of Orthologous Genes (COGs) using the Prokka annotated genomes. We used python-package cogclassifier https://pypi.org/project/cogclassifier/)
 ```bash
@@ -159,7 +200,7 @@ for file in *.fasta; do rgi main -i "$file" -o ./RGI_CARD/"$file" -t contig -a B
 
 ```
 
-## 4. Mapping metagenomics samples to novel isolates
+## 5. Mapping metagenomics samples to novel isolates
 
 > We used fastp v.0.22.0 (https://github.com/OpenGene/fastp) to filter the raw shotgun sequences obtained from NASA cleanrooms
 
